@@ -1,0 +1,14 @@
+# Dataset (Abaikan semua file di folder data, kecuali .gitkeep)
+data/*
+!data/.gitkeep
+*.csv
+*.xlsx
+
+# Python & Virtual Env
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Jupyter Notebook
+.ipynb_checkpoints/
