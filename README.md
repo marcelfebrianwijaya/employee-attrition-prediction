@@ -25,7 +25,7 @@ The dataset includes employee satisfaction, performance evaluation, workload, te
 - `0`: Employee stayed
 - `1`: Employee left
 
-**Dataset Source:** The dataset is publicly available online.
+**Dataset Source:** The dataset is publicly available online. However, the exact origin of the local copy used in this project could not be independently verified. The dataset is therefore not included in this repository because its redistribution permissions have not been confirmed.
 
 ## Methodology
 
@@ -40,6 +40,8 @@ The dataset includes employee satisfaction, performance evaluation, workload, te
 ## Model Performance
 
 Performance on the unseen test set:
+
+![Model Performance Comparison](reports/figures/model_comparison.png)
 
 | Model | Accuracy | Precision | Recall | F1-score | PR-AUC |
 |---|---:|---:|---:|---:|---:|
@@ -57,6 +59,46 @@ Performance on the unseen test set:
 - PR-AUC: 0.9689
 
 XGBoost achieved the highest F1-score and PR-AUC among the evaluated models.
+
+## Model Interpretability
+
+### SHAP Feature Importance
+
+![SHAP Feature Importance](reports/figures/shap_importance.png)
+
+The global feature importance analysis identifies the most influential predictors of employee attrition.
+
+### SHAP Summary Plot
+
+![SHAP Beeswarm](reports/figures/shap_beeswarm.png)
+
+The SHAP summary plot illustrates how feature values influence model predictions, including the direction and magnitude of their contributions.
+
+### SHAP Feature Interaction
+
+![SHAP Interaction Heatmap](reports/figures/shap_interaction.png)
+
+The interaction analysis examines the strength of interactions between the top five features based on mean absolute SHAP interaction values.
+
+## Sensitivity Analysis
+
+### Partial Dependence Analysis
+
+![Partial Dependence Analysis](reports/figures/partial_dependence.png)
+
+Partial dependence analysis illustrates how changes in individual feature values relate to the model's average predicted attrition probability.
+
+### SHAP Dependence Analysis
+
+Additional dependence plots examine the relationship between individual feature values and their SHAP contributions.
+
+| Feature | Visualization |
+|---|---|
+| Satisfaction Level | ![Satisfaction Level](reports/figures/shap_dependence_satisfaction_level.png) |
+| Time Spent in Company | ![Time Spent in Company](reports/figures/shap_dependence_time_spend_company.png) |
+| Number of Projects | ![Number of Projects](reports/figures/shap_dependence_number_project.png) |
+| Last Evaluation | ![Last Evaluation](reports/figures/shap_dependence_last_evaluation.png) |
+| Average Monthly Hours | ![Average Monthly Hours](reports/figures/shap_dependence_average_monthly_hours.png) |
 
 ## Key Findings
 
@@ -102,6 +144,12 @@ employee-attrition-prediction/
 ├── models/
 ├── reports/
 │   └── figures/
+│       ├── model_comparison.png
+│       ├── shap_importance.png
+│       ├── shap_beeswarm.png
+│       ├── shap_interaction.png
+│       ├── partial_dependence.png
+│       └── shap_dependence_*.png
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
