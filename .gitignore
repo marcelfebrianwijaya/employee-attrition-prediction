@@ -1,14 +1,23 @@
-# Dataset (Abaikan semua file di folder data, kecuali .gitkeep)
-data/*
-!data/.gitkeep
-*.csv
-*.xlsx
-
-# Python & Virtual Env
+# Python
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environment
+.venv/
 venv/
 .env
 
-# Jupyter Notebook
-.ipynb_checkpoints/
+# Raw and processed datasets
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Trained models
+models/*
+!models/.gitkeep
+
+# Temporary files
+.DS_Store
+*.log
