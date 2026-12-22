@@ -131,9 +131,6 @@ Model predictions should support, not replace, human judgment in HR decision-mak
 - **Explainability:** SHAP
 - **Environment:** Google Colab, Jupyter Notebook
 
-## Project Structure
-
-```text
 employee-attrition-prediction/
 ├── data/
 │   ├── raw/
@@ -147,14 +144,17 @@ employee-attrition-prediction/
 │       ├── model_comparison.png
 │       ├── shap_importance.png
 │       ├── shap_beeswarm.png
+│       ├── shap_dependence_satisfaction_level.png
+│       ├── shap_dependence_time_spend_company.png
+│       ├── shap_dependence_number_project.png
+│       ├── shap_dependence_last_evaluation.png
+│       ├── shap_dependence_average_monthly_hours.png
 │       ├── shap_interaction.png
-│       ├── partial_dependence.png
-│       └── shap_dependence_*.png
+│       └── partial_dependence.png
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
 └── .gitignore
-```
 
 ## Getting Started
 
